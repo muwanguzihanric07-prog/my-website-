@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ RED DIAMOND | Official Website</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #09090d;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Glow */
+        .bg-glow {
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(220, 20, 60, 0.25) 0%, rgba(9, 9, 13, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(15, 15, 22, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .diamond-icon {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #ff1e42, #99001a);
+            transform: rotate(45deg);
+            box-shadow: 0 0 15px #ff1e42;
+        }
+
+        .logo span {
+            color: #ff1e42;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(90deg, #ff1e42, #b3001e);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 30, 66, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 80px;
+            background: linear-gradient(to bottom, rgba(9,9,13,0.7), #09090d), 
+                        url('https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            border-bottom: 1px solid rgba(255, 30, 66, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 25px rgba(255, 30, 66, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #d1d1db;
+            max-width: 650px;
+            margin: 0 auto 35px;
+        }
+
+        /* YouTube CTA Box */
+        .youtube-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 30, 66, 0.4);
+            padding: 25px 40px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .youtube-box span {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ff8095;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .yt-btn {
+            text-decoration: none;
+            background-color: #ff0000;
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .yt-btn:hover {
+            background-color: #cc0000;
+            transform: scale(1.05);
+        }
+
+        /* Creative Pioneer DJ Gear Showcase */
+        .section-container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9e9eb3;
+            margin-bottom: 50px;
+        }
+
+        .gear-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gear-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            group: hover;
+        }
+
+        /* Staggered Creative Offset on Desktop */
+        @media (min-width: 900px) {
+            .gear-card:nth-child(2) {
+                transform: translateY(25px);
+            }
+            .gear-card:nth-child(4) {
+                transform: translateY(25px);
+            }
+        }
+
+        .gear-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gear-card:hover img {
+            transform: scale(1.12);
+        }
+
+        .gear-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(9, 9, 13, 0.95), transparent);
+            padding: 25px 20px 20px;
+        }
+
+        .gear-overlay h3 {
+            color: #ff1e42;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .gear-overlay p {
+            font-size: 0.9rem;
+            color: #d1d1db;
+        }
+
+        /* Motivational Quotes for Upcoming DJs */
+        .quotes-section {
+            background: linear-gradient(135deg, #13131c 0%, #1d0b10 100%);
+            padding: 80px 20px;
+            border-top: 1px solid rgba(255, 30, 66, 0.2);
+            border-bottom: 1px solid rgba(255, 30, 66, 0.2);
+        }
+
+        .quotes-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .quote-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #ff1e42;
+            padding: 30px;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .quote-card p {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #f0f0f5;
+            margin-bottom: 15px;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ff1e42;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Bottom Call to Action to Contact Page */
+        .bottom-cta {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .bottom-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .bottom-cta p {
+            color: #9e9eb3;
+            margin-bottom: 30px;
+        }
+
+        .contact-link-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #ffffff;
+            border: 2px solid #ff1e42;
+            background: rgba(255, 30, 66, 0.15);
+            padding: 15px 38px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link-btn:hover {
+            background: #ff1e42;
+            box-shadow: 0 0 25px rgba(255, 30, 66, 0.7);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #050508;
+            color: #6c6c80;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- Header & Navigation to Contact Us Page -->
+    <header>
+        <div class="logo">
+            <div class="diamond-icon"></div>
+            DJ RED <span>DIAMOND</span>
+        </div>
+        <nav>
+            <a href="contact.html">Contact Us Page</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section & YouTube Link -->
+    <section class="hero">
+        <h1>DJ RED DIAMOND</h1>
+        <p>Precision mixing, heavy basslines, and unforgettable crowd energy. Step into the booth and experience sound sharpened like a diamond.</p>
+        
+        <div class="youtube-box">
+            <span>You can find us on YouTube</span>
+            <a href="https://youtube.com/@djreddiamond?si=YsMMKos6BI6YZd53" target="_blank" rel="noopener noreferrer" class="yt-btn">
+                &#9658; Visit DJ Red Diamond on YouTube
+            </a>
+        </div>
+    </section>
+
+    <!-- Creative DJ Gear & Pioneer Decks Gallery -->
+    <section class="section-container">
+        <h2 class="section-title">The Booth &amp; Pioneer Liverpool</h2>
+        <p class="section-subtitle">Industry-standard Pioneer decks, mixers, and tools engineered for seamless transitions.</p>
+        
+        <div class="gear-grid">
+            <div class="gear-card">
+                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" alt="Pioneer DJ Controller Decks">
+                <div class="gear-overlay">
+                    <h3>Pioneer Pro Decks</h3>
+                    <p>Jog wheels calibrated for precision scratching and beatmatching.</p>
+                </div>
+            </div>
+
+            <div class="gear-card">
+                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="Club DJ Mixer Console">
+                <div class="gear-overlay">
+                    <h3>4-Channel Club Mixer</h3>
+                    <p>Crisp EQ sculpting, FX pads, and club-ready sound output.</p>
+                </div>
+            </div>
+
+            <div class="gear-card">
+                <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" alt="DJ Studio Headphones and Turntable">
+                <div class="gear-overlay">
+                    <h3>Monitor Headphones</h3>
+                    <p>Zero-latency cueing built for high-decibel live environments.</p>
+                </div>
+            </div>
+
+            <div class="gear-card">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Live DJ Performance Setup">
+                <div class="gear-overlay">
+                    <h3>Live Performance Rig</h3>
+                    <p>Commanding the dancefloor from dusk till dawn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Motivational Words & Quotes for Upcoming DJs -->
+    <section class="quotes-section">
+        <h2 class="section-title">Words For Upcoming DJs</h2>
+        <p class="section-subtitle">Fuel for every bedroom DJ grinding toward the main stage.</p>
+
+        <div class="quotes-grid">
+            <div class="quote-card">
+                <p>"Every legend started in an empty room practicing transitions nobody heard. Master your decks in silence so you can command the crowd in the spotlight."</p>
+                <div class="quote-author">— DJ Red Diamond</div>
+            </div>
+
+            <div class="quote-card">
+                <p>"Expensive Pioneer gear doesn't make the DJ—your ear, your timing, and your courage to read the crowd's soul do. Keep practicing until beatmatching becomes your heartbeat."</p>
+                <div class="quote-author">— Booth Wisdom</div>
+            </div>
+
+            <div class="quote-card">
+                <p>"A diamond is just a piece of coal that handled pressure extraordinarily well. Don't fear mistakes on the crossfader; every trainwreck teaches you how to ride the rhythm."</p>
+                <div class="quote-author">— Next-Gen DJ Mindset</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hyperlink to Contact Us Page -->
+    <section class="bottom-cta">
+        <h2>Ready to Book or Connect?</h2>
+        <p>Reach out for bookings, events, collaborations, and sound inquiries.</p>
+        <a href="contact.html" class="contact-link-btn">Go to Contact Us Page &rarr;</a>
+    </section>
+
+    <footer>
+        &copy; 2026 DJ RED DIAMOND. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
