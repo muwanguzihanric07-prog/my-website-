@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DJ RED DIAMOND | Official Website</title>
+    <title>DJ RED DIAMOND | Official Website &amp; Remixes</title>
     <style>
         /* Reset & Base Styles */
         * {
@@ -37,8 +37,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
             padding: 20px 8%;
-            background: rgba(15, 15, 22, 0.85);
+            background: rgba(15, 15, 22, 0.9);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             position: sticky;
@@ -69,34 +71,47 @@
             color: #ff1e42;
         }
 
-        nav a {
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
             text-decoration: none;
             color: #ffffff;
             background: linear-gradient(90deg, #ff1e42, #b3001e);
-            padding: 10px 24px;
+            padding: 10px 22px;
             border-radius: 30px;
             font-weight: 600;
             letter-spacing: 0.5px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
         }
 
-        nav a:hover {
+        .nav-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 20px rgba(255, 30, 66, 0.6);
+        }
+
+        .admin-toggle-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 30, 66, 0.5);
         }
 
         /* Hero Section */
         .hero {
             text-align: center;
-            padding: 100px 20px 80px;
-            background: linear-gradient(to bottom, rgba(9,9,13,0.7), #09090d), 
+            padding: 90px 20px 75px;
+            background: linear-gradient(to bottom, rgba(9,9,13,0.7), #09090d),
                         url('https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
             border-bottom: 1px solid rgba(255, 30, 66, 0.3);
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 3.4rem;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 3px;
@@ -105,7 +120,7 @@
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: #d1d1db;
             max-width: 650px;
             margin: 0 auto 35px;
@@ -124,7 +139,7 @@
         }
 
         .youtube-box span {
-            font-size: 1rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: #ff8095;
@@ -138,7 +153,7 @@
             color: #ffffff;
             padding: 14px 32px;
             border-radius: 8px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: bold;
             display: inline-flex;
             align-items: center;
@@ -152,10 +167,10 @@
             transform: scale(1.05);
         }
 
-        /* Creative Pioneer DJ Gear Showcase */
+        /* Section Layout */
         .section-container {
             max-width: 1200px;
-            margin: 80px auto;
+            margin: 75px auto;
             padding: 0 20px;
         }
 
@@ -167,15 +182,224 @@
             letter-spacing: 2px;
         }
 
+        .section-title span {
+            color: #ff1e42;
+        }
+
         .section-subtitle {
             text-align: center;
             color: #9e9eb3;
-            margin-bottom: 50px;
+            margin-bottom: 45px;
         }
 
+        /* Admin Panel */
+        #adminPanel {
+            display: none;
+            max-width: 900px;
+            margin: 40px auto;
+            background: #14141f;
+            border: 2px solid #ff1e42;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 0 40px rgba(255, 30, 66, 0.25);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .admin-header h3 {
+            color: #ff1e42;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            color: #d1d1db;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            background: #09090d;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff1e42;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-add {
+            background: #ff1e42;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-export {
+            background: #00b862;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-logout {
+            background: #333344;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .admin-note {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #a8a8bd;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        /* Remixes & Downloads */
+        .mixes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .mix-card {
+            background: linear-gradient(145deg, #13131d, #0d0d14);
+            border: 1px solid rgba(255, 30, 66, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .mix-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 30, 66, 0.25);
+        }
+
+        .mix-badge {
+            display: inline-block;
+            background: rgba(255, 30, 66, 0.15);
+            color: #ff1e42;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .mix-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .mix-meta {
+            font-size: 0.85rem;
+            color: #9e9eb3;
+            margin-bottom: 16px;
+        }
+
+        .mix-card audio {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .mix-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .download-btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ff1e42, #b3001e);
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: opacity 0.2s ease;
+        }
+
+        .download-btn:hover {
+            opacity: 0.9;
+        }
+
+        .delete-mix-btn {
+            display: none;
+            background: #2b2b38;
+            color: #ff6b81;
+            border: 1px solid #ff6b81;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        body.admin-active .delete-mix-btn {
+            display: inline-block;
+        }
+
+        /* Pioneer DJ Gear Showcase */
         .gear-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 25px;
         }
 
@@ -183,17 +407,13 @@
             position: relative;
             border-radius: 16px;
             overflow: hidden;
-            height: 320px;
+            height: 300px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            group: hover;
         }
 
-        /* Staggered Creative Offset on Desktop */
         @media (min-width: 900px) {
-            .gear-card:nth-child(2) {
-                transform: translateY(25px);
-            }
+            .gear-card:nth-child(2),
             .gear-card:nth-child(4) {
                 transform: translateY(25px);
             }
@@ -221,12 +441,12 @@
 
         .gear-overlay h3 {
             color: #ff1e42;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             margin-bottom: 4px;
         }
 
         .gear-overlay p {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #d1d1db;
         }
 
@@ -251,7 +471,6 @@
             border-left: 4px solid #ff1e42;
             padding: 30px;
             border-radius: 0 12px 12px 0;
-            position: relative;
             transition: transform 0.3s ease;
         }
 
@@ -261,14 +480,14 @@
         }
 
         .quote-card p {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-style: italic;
             color: #f0f0f5;
             margin-bottom: 15px;
         }
 
         .quote-author {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: #ff1e42;
             text-transform: uppercase;
@@ -299,7 +518,7 @@
             background: rgba(255, 30, 66, 0.15);
             padding: 15px 38px;
             border-radius: 50px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -324,22 +543,65 @@
 
     <div class="bg-glow"></div>
 
-    <!-- Header & Navigation to Contact Us Page -->
+    <!-- Header & Navigation -->
     <header>
         <div class="logo">
             <div class="diamond-icon"></div>
             DJ RED <span>DIAMOND</span>
         </div>
         <nav>
-            <a href="contact.html">Contact Us Page</a>
+            <button type="button" class="nav-btn admin-toggle-btn" onclick="promptAdminLogin()">Admin Panel</button>
+            <a href="contact.html" class="nav-btn">Contact Us Page</a>
         </nav>
     </header>
+
+    <!-- Admin Panel (Hidden until PIN is entered) -->
+    <section id="adminPanel">
+        <div class="admin-header">
+            <h3>DJ Red Diamond — Remix Admin Studio</h3>
+            <button type="button" class="btn-logout" onclick="logoutAdmin()">Exit Admin</button>
+        </div>
+
+        <div class="admin-grid">
+            <div class="form-group">
+                <label>Remix / Mixtape Title *</label>
+                <input type="text" id="mixTitle" placeholder="e.g., Ngoma Club Heat Vol. 1">
+            </div>
+
+            <div class="form-group">
+                <label>Genre / Vibe</label>
+                <input type="text" id="mixGenre" placeholder="e.g., Afrobeat / Dancehall / Amapiano">
+            </div>
+
+            <div class="form-group">
+                <label>Option A: Direct MP3 Link or Folder Path (Best for Online Visitors)</label>
+                <input type="text" id="mixUrl" placeholder="e.g., mixes/club-heat.mp3 or https://...">
+            </div>
+
+            <div class="form-group">
+                <label>Option B: Pick Audio File From Device (Local / Preview)</label>
+                <input type="file" id="mixFile" accept="audio/*">
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <button type="button" class="btn-add" onclick="addNewRemix()">+ Add Remix to Website</button>
+            <button type="button" class="btn-export" onclick="exportUpdatedSite()">Download Updated index.html (To Upload Online)</button>
+        </div>
+
+        <div class="admin-note">
+            <strong>How to make new mixes downloadable for everyone online:</strong><br>
+            1. Put your <code>.mp3</code> file inside a subfolder named <code>mixes</code> (e.g., <code>mixes/my-remix.mp3</code>) or upload the MP3 to a direct audio link.<br>
+            2. Enter the title and paste that path/link in <strong>Option A</strong>, then click <strong>+ Add Remix to Website</strong>.<br>
+            3. Click <strong>Download Updated index.html</strong> and upload the updated <code>index.html</code> (along with <code>contact.html</code> and your <code>mixes</code> folder) to your web host.
+        </div>
+    </section>
 
     <!-- Hero Section & YouTube Link -->
     <section class="hero">
         <h1>DJ RED DIAMOND</h1>
-        <p>Precision mixing, heavy basslines, and unforgettable crowd energy. Step into the booth and experience sound sharpened like a diamond.</p>
-        
+        <p>Precision mixing, heavy basslines, and unforgettable crowd energy. Stream and download official remixes straight from the booth.</p>
+
         <div class="youtube-box">
             <span>You can find us on YouTube</span>
             <a href="https://youtube.com/@djreddiamond?si=YsMMKos6BI6YZd53" target="_blank" rel="noopener noreferrer" class="yt-btn">
@@ -348,11 +610,37 @@
         </div>
     </section>
 
-    <!-- Creative DJ Gear & Pioneer Decks Gallery -->
+    <!-- Official Remixes & Downloads -->
+    <section class="section-container" id="remixes-section">
+        <h2 class="section-title">Official <span>Remixes &amp; Mixtapes</span></h2>
+        <p class="section-subtitle">Listen online or download DJ Red Diamond mixes directly to your device.</p>
+
+        <div class="mixes-grid" id="mixesList">
+            <div class="mix-card">
+                <div>
+                    <span class="mix-badge">Official Club Mix</span>
+                    <h3>DJ Red Diamond — Signature Intro &amp; Drop</h3>
+                    <div class="mix-meta">Mastered for High-Energy Dancefloors • MP3</div>
+                </div>
+                <div>
+                    <audio controls preload="none">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        Your browser does not support the audio player.
+                    </audio>
+                    <div class="mix-buttons">
+                        <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" download="DJ_Red_Diamond_Signature_Mix.mp3" target="_blank" class="download-btn">&#11015; Download Remix</a>
+                        <button type="button" class="delete-mix-btn" onclick="removeMix(this)">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creative Pioneer DJ Gear Showcase -->
     <section class="section-container">
         <h2 class="section-title">The Booth &amp; Pioneer Liverpool</h2>
         <p class="section-subtitle">Industry-standard Pioneer decks, mixers, and tools engineered for seamless transitions.</p>
-        
+
         <div class="gear-grid">
             <div class="gear-card">
                 <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" alt="Pioneer DJ Controller Decks">
@@ -366,61 +654,4 @@
                 <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="Club DJ Mixer Console">
                 <div class="gear-overlay">
                     <h3>4-Channel Club Mixer</h3>
-                    <p>Crisp EQ sculpting, FX pads, and club-ready sound output.</p>
-                </div>
-            </div>
-
-            <div class="gear-card">
-                <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" alt="DJ Studio Headphones and Turntable">
-                <div class="gear-overlay">
-                    <h3>Monitor Headphones</h3>
-                    <p>Zero-latency cueing built for high-decibel live environments.</p>
-                </div>
-            </div>
-
-            <div class="gear-card">
-                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Live DJ Performance Setup">
-                <div class="gear-overlay">
-                    <h3>Live Performance Rig</h3>
-                    <p>Commanding the dancefloor from dusk till dawn.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Motivational Words & Quotes for Upcoming DJs -->
-    <section class="quotes-section">
-        <h2 class="section-title">Words For Upcoming DJs</h2>
-        <p class="section-subtitle">Fuel for every bedroom DJ grinding toward the main stage.</p>
-
-        <div class="quotes-grid">
-            <div class="quote-card">
-                <p>"Every legend started in an empty room practicing transitions nobody heard. Master your decks in silence so you can command the crowd in the spotlight."</p>
-                <div class="quote-author">— DJ Red Diamond</div>
-            </div>
-
-            <div class="quote-card">
-                <p>"Expensive Pioneer gear doesn't make the DJ—your ear, your timing, and your courage to read the crowd's soul do. Keep practicing until beatmatching becomes your heartbeat."</p>
-                <div class="quote-author">— Booth Wisdom</div>
-            </div>
-
-            <div class="quote-card">
-                <p>"A diamond is just a piece of coal that handled pressure extraordinarily well. Don't fear mistakes on the crossfader; every trainwreck teaches you how to ride the rhythm."</p>
-                <div class="quote-author">— Next-Gen DJ Mindset</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hyperlink to Contact -->
-    <section class="bottom-cta">
-        <h2>Ready to Book or Connect?</h2>
-        <p>Reach out for bookings, events, collaborations, and sound inquiries.</p>
-        <a href="contact.html" class="contact-link-btn">Go to Contact Us Page &rarr;</a>
-    </section>
-
-    <footer>
-        &copy; 2026 DJ RED DIAMOND. All Rights Reserved.
-    </footer>
-
-</body>
-</html>
+                    <p>Crisp EQ sculpting, FX pads,
