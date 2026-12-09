@@ -1,11 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DJ RED DIAMOND | Official Website &amp; Remixes</title>
     <style>
-        /* Reset & Base Styles */
         * {
             margin: 0;
             padding: 0;
@@ -20,7 +19,6 @@
             overflow-x: hidden;
         }
 
-        /* Animated Background Glow */
         .bg-glow {
             position: fixed;
             top: -20%;
@@ -32,7 +30,6 @@
             pointer-events: none;
         }
 
-        /* Navigation Bar */
         header {
             display: flex;
             justify-content: space-between;
@@ -40,7 +37,7 @@
             flex-wrap: wrap;
             gap: 15px;
             padding: 20px 8%;
-            background: rgba(15, 15, 22, 0.9);
+            background: rgba(15, 15, 22, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             position: sticky;
@@ -49,7 +46,7 @@
         }
 
         .logo {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 900;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -60,8 +57,8 @@
 
         .diamond-icon {
             display: inline-block;
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             background: linear-gradient(135deg, #ff1e42, #99001a);
             transform: rotate(45deg);
             box-shadow: 0 0 15px #ff1e42;
@@ -74,21 +71,21 @@
         nav {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .nav-btn {
             text-decoration: none;
             color: #ffffff;
             background: linear-gradient(90deg, #ff1e42, #b3001e);
-            padding: 10px 22px;
+            padding: 10px 20px;
             border-radius: 30px;
             font-weight: 600;
-            letter-spacing: 0.5px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 0.92rem;
             border: none;
             cursor: pointer;
-            font-size: 0.95rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .nav-btn:hover {
@@ -97,110 +94,65 @@
         }
 
         .admin-toggle-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 30, 66, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 30, 66, 0.6);
         }
 
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 90px 20px 75px;
-            background: linear-gradient(to bottom, rgba(9,9,13,0.7), #09090d),
-                        url('https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-            border-bottom: 1px solid rgba(255, 30, 66, 0.3);
+        /* Login Box */
+        #adminLoginBox {
+            display: none;
+            max-width: 440px;
+            margin: 30px auto;
+            background: #14141f;
+            border: 2px solid #ff1e42;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 0 30px rgba(255, 30, 66, 0.25);
         }
 
-        .hero h1 {
-            font-size: 3.4rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 15px;
-            text-shadow: 0 4px 25px rgba(255, 30, 66, 0.5);
-        }
-
-        .hero p {
-            font-size: 1.15rem;
-            color: #d1d1db;
-            max-width: 650px;
-            margin: 0 auto 35px;
-        }
-
-        /* YouTube CTA Box */
-        .youtube-box {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 30, 66, 0.4);
-            padding: 25px 40px;
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-        }
-
-        .youtube-box span {
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #ff8095;
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .yt-btn {
-            text-decoration: none;
-            background-color: #ff0000;
-            color: #ffffff;
-            padding: 14px 32px;
-            border-radius: 8px;
-            font-size: 1.05rem;
-            font-weight: bold;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
-        }
-
-        .yt-btn:hover {
-            background-color: #cc0000;
-            transform: scale(1.05);
-        }
-
-        /* Section Layout */
-        .section-container {
-            max-width: 1200px;
-            margin: 75px auto;
-            padding: 0 20px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.2rem;
+        #adminLoginBox h3 {
+            color: #ff1e42;
             margin-bottom: 10px;
             text-transform: uppercase;
-            letter-spacing: 2px;
         }
 
-        .section-title span {
-            color: #ff1e42;
+        #adminLoginBox p {
+            font-size: 0.9rem;
+            color: #b8b8cc;
+            margin-bottom: 14px;
         }
 
-        .section-subtitle {
-            text-align: center;
-            color: #9e9eb3;
-            margin-bottom: 45px;
+        .login-row {
+            display: flex;
+            gap: 10px;
         }
 
-        /* Admin Panel */
+        .login-row input {
+            flex: 1;
+            background: #09090d;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .login-error {
+            color: #ff6b81;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            min-height: 20px;
+        }
+
+        /* Admin Studio Panel */
         #adminPanel {
             display: none;
             max-width: 900px;
-            margin: 40px auto;
+            margin: 35px auto;
             background: #14141f;
             border: 2px solid #ff1e42;
             border-radius: 16px;
-            padding: 30px;
+            padding: 28px;
             box-shadow: 0 0 40px rgba(255, 30, 66, 0.25);
         }
 
@@ -210,7 +162,7 @@
             align-items: center;
             margin-bottom: 20px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 15px;
+            padding-bottom: 14px;
         }
 
         .admin-header h3 {
@@ -253,23 +205,17 @@
             font-size: 0.95rem;
         }
 
-        .form-group input:focus {
-            outline: none;
-            border-color: #ff1e42;
-        }
-
         .admin-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 10px;
+            gap: 12px;
         }
 
         .btn-add {
             background: #ff1e42;
             color: #fff;
             border: none;
-            padding: 12px 24px;
+            padding: 12px 22px;
             border-radius: 8px;
             font-weight: bold;
             cursor: pointer;
@@ -279,52 +225,124 @@
             background: #00b862;
             color: #fff;
             border: none;
-            padding: 12px 24px;
+            padding: 12px 22px;
             border-radius: 8px;
             font-weight: bold;
             cursor: pointer;
         }
 
         .btn-logout {
-            background: #333344;
+            background: #2c2c3b;
             color: #fff;
             border: none;
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 6px;
             cursor: pointer;
         }
 
         .admin-note {
-            margin-top: 15px;
+            margin-top: 16px;
             font-size: 0.85rem;
-            color: #a8a8bd;
+            color: #b5b5c8;
             background: rgba(255, 255, 255, 0.04);
             padding: 12px;
             border-radius: 8px;
         }
 
-        /* Remixes & Downloads */
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 85px 20px 70px;
+            background: linear-gradient(to bottom, rgba(9,9,13,0.72), #09090d),
+                        url('https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            border-bottom: 1px solid rgba(255, 30, 66, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #d1d1db;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .youtube-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 30, 66, 0.4);
+            padding: 22px 34px;
+            border-radius: 16px;
+        }
+
+        .youtube-box span {
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ff8095;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .yt-btn {
+            text-decoration: none;
+            background-color: #ff0000;
+            color: #ffffff;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Sections */
+        .section-container {
+            max-width: 1200px;
+            margin: 70px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: #ff1e42;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9e9eb3;
+            margin-bottom: 40px;
+        }
+
+        /* Remixes */
         .mixes-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
         }
 
         .mix-card {
             background: linear-gradient(145deg, #13131d, #0d0d14);
             border: 1px solid rgba(255, 30, 66, 0.3);
             border-radius: 16px;
-            padding: 25px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-        }
-
-        .mix-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(255, 30, 66, 0.25);
         }
 
         .mix-badge {
@@ -341,21 +359,20 @@
         }
 
         .mix-card h3 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             margin-bottom: 6px;
         }
 
         .mix-meta {
             font-size: 0.85rem;
             color: #9e9eb3;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .mix-card audio {
             width: 100%;
             height: 40px;
-            margin-bottom: 16px;
-            border-radius: 8px;
+            margin-bottom: 14px;
         }
 
         .mix-buttons {
@@ -370,15 +387,10 @@
             text-decoration: none;
             background: linear-gradient(90deg, #ff1e42, #b3001e);
             color: #ffffff;
-            padding: 11px 18px;
+            padding: 10px 16px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 0.95rem;
-            transition: opacity 0.2s ease;
-        }
-
-        .download-btn:hover {
-            opacity: 0.9;
+            font-size: 0.92rem;
         }
 
         .delete-mix-btn {
@@ -386,7 +398,7 @@
             background: #2b2b38;
             color: #ff6b81;
             border: 1px solid #ff6b81;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
@@ -396,38 +408,25 @@
             display: inline-block;
         }
 
-        /* Pioneer DJ Gear Showcase */
+        /* Gear */
         .gear-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
         }
 
         .gear-card {
             position: relative;
             border-radius: 16px;
             overflow: hidden;
-            height: 300px;
+            height: 290px;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        @media (min-width: 900px) {
-            .gear-card:nth-child(2),
-            .gear-card:nth-child(4) {
-                transform: translateY(25px);
-            }
         }
 
         .gear-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .gear-card:hover img {
-            transform: scale(1.12);
         }
 
         .gear-overlay {
@@ -436,24 +435,24 @@
             left: 0;
             right: 0;
             background: linear-gradient(to top, rgba(9, 9, 13, 0.95), transparent);
-            padding: 25px 20px 20px;
+            padding: 22px 18px 18px;
         }
 
         .gear-overlay h3 {
             color: #ff1e42;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             margin-bottom: 4px;
         }
 
         .gear-overlay p {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             color: #d1d1db;
         }
 
-        /* Motivational Quotes for Upcoming DJs */
+        /* Quotes */
         .quotes-section {
             background: linear-gradient(135deg, #13131c 0%, #1d0b10 100%);
-            padding: 80px 20px;
+            padding: 75px 20px;
             border-top: 1px solid rgba(255, 30, 66, 0.2);
             border-bottom: 1px solid rgba(255, 30, 66, 0.2);
         }
@@ -462,52 +461,43 @@
             max-width: 1100px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
         }
 
         .quote-card {
             background: rgba(255, 255, 255, 0.03);
             border-left: 4px solid #ff1e42;
-            padding: 30px;
+            padding: 24px;
             border-radius: 0 12px 12px 0;
-            transition: transform 0.3s ease;
-        }
-
-        .quote-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.06);
         }
 
         .quote-card p {
-            font-size: 1.05rem;
             font-style: italic;
-            color: #f0f0f5;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .quote-author {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 700;
             color: #ff1e42;
             text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
-        /* Bottom Call to Action to Contact Page */
+        /* Bottom CTA */
         .bottom-cta {
             text-align: center;
-            padding: 80px 20px;
+            padding: 75px 20px;
         }
 
         .bottom-cta h2 {
-            font-size: 2rem;
-            margin-bottom: 15px;
+            font-size: 1.9rem;
+            margin-bottom: 12px;
         }
 
         .bottom-cta p {
             color: #9e9eb3;
-            margin-bottom: 30px;
+            margin-bottom: 26px;
         }
 
         .contact-link-btn {
@@ -516,23 +506,15 @@
             color: #ffffff;
             border: 2px solid #ff1e42;
             background: rgba(255, 30, 66, 0.15);
-            padding: 15px 38px;
+            padding: 14px 34px;
             border-radius: 50px;
-            font-size: 1.05rem;
             font-weight: bold;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-        }
-
-        .contact-link-btn:hover {
-            background: #ff1e42;
-            box-shadow: 0 0 25px rgba(255, 30, 66, 0.7);
         }
 
         footer {
             text-align: center;
-            padding: 25px;
+            padding: 24px;
             background: #050508;
             color: #6c6c80;
             font-size: 0.9rem;
@@ -543,61 +525,68 @@
 
     <div class="bg-glow"></div>
 
-    <!-- Header & Navigation -->
     <header>
         <div class="logo">
             <div class="diamond-icon"></div>
             DJ RED <span>DIAMOND</span>
         </div>
         <nav>
-            <button type="button" class="nav-btn admin-toggle-btn" onclick="promptAdminLogin()">Admin Panel</button>
+            <button type="button" id="adminBtn" class="nav-btn admin-toggle-btn">Admin Panel</button>
             <a href="contact.html" class="nav-btn">Contact Us Page</a>
         </nav>
     </header>
 
-    <!-- Admin Panel (Hidden until PIN is entered) -->
+    <!-- On-Page Admin PIN Box -->
+    <section id="adminLoginBox">
+        <h3>Admin Login</h3>
+        <p>Enter your Admin PIN (default: <strong>2560</strong>) to open the Remix Studio.</p>
+        <div class="login-row">
+            <input type="password" id="adminPinInput" placeholder="Enter PIN (2560)">
+            <button type="button" id="unlockAdminBtn" class="btn-add">Unlock</button>
+        </div>
+        <div id="loginError" class="login-error"></div>
+    </section>
+
+    <!-- Admin Studio Panel -->
     <section id="adminPanel">
         <div class="admin-header">
             <h3>DJ Red Diamond — Remix Admin Studio</h3>
-            <button type="button" class="btn-logout" onclick="logoutAdmin()">Exit Admin</button>
+            <button type="button" id="logoutAdminBtn" class="btn-logout">Exit Admin</button>
         </div>
 
         <div class="admin-grid">
             <div class="form-group">
-                <label>Remix / Mixtape Title *</label>
+                <label for="mixTitle">Remix / Mixtape Title *</label>
                 <input type="text" id="mixTitle" placeholder="e.g., Ngoma Club Heat Vol. 1">
             </div>
 
             <div class="form-group">
-                <label>Genre / Vibe</label>
+                <label for="mixGenre">Genre / Vibe</label>
                 <input type="text" id="mixGenre" placeholder="e.g., Afrobeat / Dancehall / Amapiano">
             </div>
 
             <div class="form-group">
-                <label>Option A: Direct MP3 Link or Folder Path (Best for Online Visitors)</label>
+                <label for="mixUrl">Option A: Direct MP3 Link or Folder Path (Recommended for Online)</label>
                 <input type="text" id="mixUrl" placeholder="e.g., mixes/club-heat.mp3 or https://...">
             </div>
 
             <div class="form-group">
-                <label>Option B: Pick Audio File From Device (Local / Preview)</label>
+                <label for="mixFile">Option B: Pick Audio File From Device</label>
                 <input type="file" id="mixFile" accept="audio/*">
             </div>
         </div>
 
         <div class="admin-actions">
-            <button type="button" class="btn-add" onclick="addNewRemix()">+ Add Remix to Website</button>
-            <button type="button" class="btn-export" onclick="exportUpdatedSite()">Download Updated index.html (To Upload Online)</button>
+            <button type="button" id="addRemixBtn" class="btn-add">+ Add Remix to Website</button>
+            <button type="button" id="exportHtmlBtn" class="btn-export">Download Updated index.html</button>
         </div>
 
         <div class="admin-note">
-            <strong>How to make new mixes downloadable for everyone online:</strong><br>
-            1. Put your <code>.mp3</code> file inside a subfolder named <code>mixes</code> (e.g., <code>mixes/my-remix.mp3</code>) or upload the MP3 to a direct audio link.<br>
-            2. Enter the title and paste that path/link in <strong>Option A</strong>, then click <strong>+ Add Remix to Website</strong>.<br>
-            3. Click <strong>Download Updated index.html</strong> and upload the updated <code>index.html</code> (along with <code>contact.html</code> and your <code>mixes</code> folder) to your web host.
+            <strong>Publishing steps for all visitors:</strong> Add your remix using an MP3 link or folder path (such as <code>mixes/my-remix.mp3</code>), click <strong>+ Add Remix to Website</strong>, then click <strong>Download Updated index.html</strong> and upload it with <code>contact.html</code> and your audio files.
         </div>
     </section>
 
-    <!-- Hero Section & YouTube Link -->
+    <!-- Hero -->
     <section class="hero">
         <h1>DJ RED DIAMOND</h1>
         <p>Precision mixing, heavy basslines, and unforgettable crowd energy. Stream and download official remixes straight from the booth.</p>
@@ -610,7 +599,7 @@
         </div>
     </section>
 
-    <!-- Official Remixes & Downloads -->
+    <!-- Remixes -->
     <section class="section-container" id="remixes-section">
         <h2 class="section-title">Official <span>Remixes &amp; Mixtapes</span></h2>
         <p class="section-subtitle">Listen online or download DJ Red Diamond mixes directly to your device.</p>
@@ -628,17 +617,17 @@
                         Your browser does not support the audio player.
                     </audio>
                     <div class="mix-buttons">
-                        <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" download="DJ_Red_Diamond_Signature_Mix.mp3" target="_blank" class="download-btn">&#11015; Download Remix</a>
-                        <button type="button" class="delete-mix-btn" onclick="removeMix(this)">Delete</button>
+                        <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" download="DJ_Red_Diamond_Signature_Mix.mp3" target="_blank" rel="noopener noreferrer" class="download-btn">&#11015; Download Remix</a>
+                        <button type="button" class="delete-mix-btn">Delete</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Creative Pioneer DJ Gear Showcase -->
+    <!-- Pioneer DJ Gear -->
     <section class="section-container">
-        <h2 class="section-title">The Booth &amp; Pioneer Liverpool</h2>
+        <h2 class="section-title">The Booth &amp; Pioneer Arsenal</h2>
         <p class="section-subtitle">Industry-standard Pioneer decks, mixers, and tools engineered for seamless transitions.</p>
 
         <div class="gear-grid">
@@ -654,4 +643,20 @@
                 <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="Club DJ Mixer Console">
                 <div class="gear-overlay">
                     <h3>4-Channel Club Mixer</h3>
-                    <p>Crisp EQ sculpting, FX pads,
+                    <p>Crisp EQ sculpting, FX pads, and club-ready sound output.</p>
+                </div>
+            </div>
+
+            <div class="gear-card">
+                <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" alt="DJ Studio Headphones and Turntable">
+                <div class="gear-overlay">
+                    <h3>Monitor Headphones</h3>
+                    <p>Zero-latency cueing built for high-decibel live environments.</p>
+                </div>
+            </div>
+
+            <div class="gear-card">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Live DJ Performance Setup">
+                <div class="gear-overlay">
+                    <h3>Live Performance Rig</h3>
+                    <p>Commanding the dancefloor from dusk till daw
